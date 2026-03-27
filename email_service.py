@@ -5,7 +5,7 @@ SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
 
 EMAIL_ADDRESS = "nandhitharajendran28@gmail.com"
-EMAIL_PASSWORD = "ikfk oawi fdmh rbup"
+EMAIL_PASSWORD = ""
 
 
 async def send_email(to_email: str, subject: str, content: str):
