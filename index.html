@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Checker</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6fa;
+margin:0;
+}
+
+header{
+background:#111827;
+color:white;
+padding:20px;
+font-size:22px;
+}
+
+.container{
+width:900px;
+margin:auto;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:100%;
+height:120px;
+margin-top:20px;
+padding:10px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:14px 30px;
+border-radius:6px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.loading{
+display:none;
+margin-top:15px;
+color:#2563eb;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+AI Resume Checker
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Upload Resume</h2>
+
+<input type="file" id="resume">
+
+<h3>Job Description</h3>
+
+<textarea id="jobdesc"></textarea>
+
+<button onclick="analyze()">Analyze Resume</button>
+
+<div class="loading" id="loading">
+Analyzing resume with AI...
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function analyze(){
+
+let resume=document.getElementById("resume").files[0];
+let jobdesc=document.getElementById("jobdesc").value;
+
+let formData=new FormData();
+
+formData.append("resume",resume);
+formData.append("job_description",jobdesc);
+
+document.getElementById("loading").style.display="block";
+
+let response=await fetch("http://127.0.0.1:8000/ai/match",{
+method:"POST",
+body:formData
+});
+
+let data=await response.json();
+
+/* store result */
+
+localStorage.setItem("resume_result",JSON.stringify(data));
+
+/* redirect */
+
+window.location.href="result.html";
+
+}
+
+</script>
+
+</body>
+</html>
